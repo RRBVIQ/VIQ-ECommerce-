@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In</title>
+    <link rel="stylesheet" href="style.css?v=20261125-footer" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img src="image/logoo.png" alt="Logo" />
+        <span class="company-name">VIQ Commerce</span>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products..." />
+        <div id="searchSuggestions" class="search-suggestions"></div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="category.html">Category</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="affiliate.html">Affiliate</a>
+      </nav>
+      <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+      <div class="header-right">
+        <a href="signin.html" class="account-link">👤 Account</a>
+        <div class="cart">🛒 Cart <span class="cart-count">0</span></div>
+      </div>
+    </header>
+
+    <main class="signin-page">
+      <div class="signin-shell">
+        <section class="signin-hero">
+          <div class="hero-badge">Luxury Commerce</div>
+          <h2>Welcome back to your account</h2>
+          <p>
+            Enjoy fast checkout, saved preferences, and exclusive member-only
+            offers in a seamless experience.
+          </p>
+          <ul class="signin-highlights">
+            <li>Secure access to your orders and saved items</li>
+            <li>Priority deals and personalized recommendations</li>
+            <li>Effortless checkout across every visit</li>
+          </ul>
+        </section>
+
+        <div class="auth-card">
+          <h1>Sign In</h1>
+          <p class="muted">Use your email and password to continue.</p>
+          <div id="signinError" class="signin-error"></div>
+          <form id="signinForm">
+            <label>Email</label>
+            <input
+              type="email"
+              id="email"
+              required
+              placeholder="you@example.com"
+            />
+
+            <label>Password</label>
+            <input
+              type="password"
+              id="password"
+              required
+              placeholder="Enter your password"
+            />
+
+            <label>Role</label>
+            <select id="role">
+              <option value="customer">Customer</option>
+              <option value="admin">Admin</option>
+              <option value="superadmin">Super Admin</option>
+            </select>
+
+            <button type="submit" class="view-btn">Sign In</button>
+          </form>
+          <p class="auth-switch">
+            Don't have account?
+            <a href="signup.html">Create Account!!</a>
+          </p>
+          <p class="auth-note">
+            Sample admin: admin@example.com / admin123<br />Super admin:
+            super@example.com / super123
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER (NAYA) ================= -->
+    <section
+      class="subscribe"
+      id="subscribe-section"
+      data-search="newsletter subscribe email updates offers discounts policies privacy terms shipping refund"
+    >
+      <div class="subscribe-box">
+        <h2>Register Now So You Don&rsquo;t Miss Our Programs</h2>
+        <form class="subscribe-form" action="https://formsubmit.co/Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com" method="POST">
+          <div class="subscribe-input">
+            <input type="email" name="email" id="subscribeEmail" placeholder="Enter your Email" required />
+            <button type="submit">Subscribe Now</button>
+          </div>
+          <input type="hidden" name="_captcha" value="false" />
+        </form>
+        <div id="subscribePopup" class="popup">
+          <div class="popup-content">
+            <h3>Subscribed Successfully 🎉</h3>
+            <p>Thanks for subscribing!</p>
+            <button onclick="closeSubscribe()">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="category.html">Category</a>
+          <a href="blog.html">Blogs</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="affiliate.html">Affiliate</a>
+        </div>
+
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="https://www.instagram.com/radharaman_bhojnum" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>Radharaman Bhojnum</span></a>
+          <a href="https://www.instagram.com/viq.online" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>VIQ Online</span></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+
+        <footer class="footer-last">
+          <div class="footer-policy">
+            <nav class="policy-footer-group" aria-label="Policies">
+              <h4>Policies</h4>
+              <a href="shipping-delivery-policy.html">Shipping &amp; Delivery Policy</a>
+              <a href="cancellation-refund-policy.html">Cancellation &amp; Refund Policy</a>
+              <a href="terms-conditions.html">Terms &amp; Conditions</a>
+              <a href="privacy-policy.html">Privacy Policy</a>
+              <a href="privacy-choices.html">Your Privacy Choices</a>
+            </nav>
+
+            <address class="policy-footer-group">
+              <h4>Contact Us</h4>
+              <span>RRB VISIONIQ</span>
+              <a href="https://maps.google.com/?q=721,+Palam+Vihar,+Pakhowal+Road,+Ludhiana,+Punjab+142022,+India" target="_blank" rel="noopener noreferrer">721, Palam Vihar, Pakhowal Road, Ludhiana, Punjab - 142022, India</a>
+              <a href="mailto:Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com">Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com</a>
+              <a href="tel:+917986987141,+917717433269">+91 7986987141,+91 7717433269</a>
+              <span>Monday to Saturday, 10:00 AM to 6:00 PM IST</span>
+              <a href="contact.html">Contact Us</a>
+            </address>
+          </div>
+          <p>&copy; 2026 RRB VISIONIQ. All rights reserved.</p>
+        </footer>
+      </div>
+    </section>
+    <!-- ================= FOOTER END ================= -->
+
+    <script>
+      document
+        .getElementById("signinForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = document
+            .getElementById("email")
+            .value.trim()
+            .toLowerCase();
+          const password = document.getElementById("password").value;
+          const role = document.getElementById("role").value;
+          const errorEl = document.getElementById("signinError");
+
+          // seed auth users if missing
+          const seed = [
+            {
+              name: "Site Admin",
+              email: "admin@example.com",
+              password: "admin123",
+              role: "admin",
+            },
+            {
+              name: "Super Admin",
+              email: "super@example.com",
+              password: "super123",
+              role: "superadmin",
+            },
+          ];
+          if (!localStorage.getItem("authUsers")) {
+            localStorage.setItem("authUsers", JSON.stringify(seed));
+          }
+
+          const authUsers = JSON.parse(
+            localStorage.getItem("authUsers") || "[]",
+          );
+
+          if (role === "admin" || role === "superadmin") {
+            const match = authUsers.find(
+              (u) =>
+                u.email.toLowerCase() === email &&
+                u.password === password &&
+                u.role === role,
+            );
+            if (!match) {
+              errorEl.style.display = "block";
+              errorEl.textContent = "Invalid credentials for selected role.";
+              return;
+            }
+            const user = {
+              name: match.name,
+              email: match.email,
+              role: match.role,
+            };
+            localStorage.setItem("currentUser", JSON.stringify(user));
+            if (role === "admin") location.href = "admin.html";
+            else location.href = "superadmin.html";
+            return;
+          }
+
+          // For customers: verify a registered customer account
+          const customers = JSON.parse(
+            localStorage.getItem("customers") || "[]",
+          );
+          const match = customers.find(
+            (customer) =>
+              customer.email.toLowerCase() === email &&
+              customer.password === password,
+          );
+
+          if (!match) {
+            errorEl.style.display = "block";
+            errorEl.textContent =
+              "No customer account found with these credentials.";
+            return;
+          }
+
+          localStorage.setItem(
+            "currentUser",
+            JSON.stringify({
+              name: match.name,
+              email: match.email,
+              role: "customer",
+            }),
+          );
+          location.href = "index.html";
+        });
+    </script>
+  </body>
+</html>

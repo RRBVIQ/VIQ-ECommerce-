@@ -1,0 +1,233 @@
+:root {
+  --policy-bg: #f4f7ff;
+  --policy-panel: #ffffff;
+  --policy-border: #dfe9fb;
+  --policy-text: #12233d;
+  --policy-muted: #53657f;
+  --policy-primary: #0b2c5f;
+  --policy-accent: #f4b942;
+  --policy-accent-soft: #fff6d9;
+  --policy-shadow: 0 22px 48px rgba(15, 23, 42, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.policy-page {
+  margin: 0;
+  background: linear-gradient(180deg, #f7faff 0%, #eef5ff 100%);
+  color: var(--policy-text);
+}
+
+.policy-page .header {
+  position: sticky;
+}
+
+.policy-shell {
+  max-width: 1100px;
+  margin: 42px auto 70px;
+  padding: 32px clamp(18px, 3vw, 36px) 48px;
+  background: var(--policy-panel);
+  border: 1px solid var(--policy-border);
+  border-radius: 28px;
+  box-shadow: var(--policy-shadow);
+}
+
+.policy-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--policy-muted);
+  font-size: 0.9rem;
+}
+
+.policy-breadcrumb a {
+  color: var(--policy-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.policy-breadcrumb .sep {
+  color: #8ea0ba;
+}
+
+.policy-shell h1 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.15;
+  margin-bottom: 10px;
+  letter-spacing: -0.04em;
+}
+
+.policy-intro {
+  font-size: 1.08rem;
+  color: var(--policy-muted);
+  margin-bottom: 18px;
+  max-width: 760px;
+}
+
+.policy-updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--policy-accent-soft);
+  color: var(--policy-primary);
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.on-this-page {
+  background: #f8faff;
+  border: 1px solid var(--policy-border);
+  border-radius: 18px;
+  padding: 18px 20px 8px;
+  margin: 18px 0 28px;
+}
+
+.on-this-page h2 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  color: var(--policy-primary);
+}
+
+.on-this-page nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.on-this-page a {
+  color: var(--policy-primary);
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.6;
+}
+
+.policy-section {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid var(--policy-border);
+  scroll-margin-top: 110px;
+}
+
+.policy-section h2 {
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  line-height: 1.3;
+  margin-bottom: 14px;
+  color: var(--policy-text);
+}
+
+.policy-section p,
+.policy-section li,
+.policy-section span {
+  color: var(--policy-muted);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.policy-section ul,
+.policy-section ol {
+  padding-left: 22px;
+  margin: 12px 0;
+}
+
+.policy-section li + li {
+  margin-top: 8px;
+}
+
+.policy-section a {
+  color: var(--policy-primary);
+  text-decoration: underline;
+}
+
+.policy-callout,
+.grievance-box {
+  margin-top: 20px;
+  border-left: 4px solid var(--policy-primary);
+  background: #f7faff;
+  border-radius: 14px;
+  padding: 18px 18px 14px;
+}
+
+.grievance-box strong {
+  color: var(--policy-primary);
+}
+
+.contact-inline {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.contact-inline a,
+.grievance-box a {
+  color: var(--policy-primary);
+  font-weight: 600;
+}
+
+.policy-button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.policy-button-row button {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.policy-button-row button:hover {
+  transform: translateY(-1px);
+}
+
+.policy-button-row .secondary {
+  background: #edf3ff;
+  color: var(--policy-primary);
+}
+
+.policy-button-row .primary {
+  background: var(--policy-primary);
+  color: #fff;
+}
+
+.policy-status {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #eef9f3;
+  border: 1px solid #cfead9;
+  color: #185b3d;
+  font-weight: 600;
+}
+
+.policy-status[data-state="declined"] {
+  background: #fff7ee;
+  border-color: #f2ddc7;
+  color: #8b5d17;
+}
+
+@media (max-width: 768px) {
+  .policy-shell {
+    margin: 20px 12px 40px;
+    border-radius: 18px;
+  }
+
+  .on-this-page nav {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contact-inline {
+    flex-direction: column;
+  }
+}

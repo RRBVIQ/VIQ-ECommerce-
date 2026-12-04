@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img src="image/logoo.png" alt="Logo" />
+        <span class="company-name">VIQ Commerce</span>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products..." />
+        <div id="searchSuggestions" class="search-suggestions"></div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="category.html">Category</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="affiliate.html">Affiliate</a>
+      </nav>
+      <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+      <div class="header-right">
+        <a href="signin.html" class="account-link">👤 Account</a>
+        <div class="cart">🛒 Cart <span class="cart-count">0</span></div>
+      </div>
+    </header>
+
+    <main class="admin-main superadmin-page">
+      <div class="admin-layout">
+        <aside class="sidebar">
+          <div class="brand">
+            <img src="image/logoo.png" alt="logo" />
+            <div>
+              <strong>Super Admin</strong>
+              <p>Control Center</p>
+            </div>
+          </div>
+          <ul>
+            <li class="tab-item active" data-tab="admins">Admins</li>
+            <li class="tab-item" data-tab="customers">Customers</li>
+            <li class="tab-item" data-tab="orders">Orders</li>
+            <li class="tab-item" data-tab="products">Products</li>
+          </ul>
+        </aside>
+
+        <div class="content-area">
+          <div class="admin-hero superadmin-hero">
+            <div class="hero-copy">
+              <p class="eyebrow">Executive Suite</p>
+              <h1>Super Admin Dashboard</h1>
+              <p>
+                Oversee every layer of the store from one elegant and secure
+                command center.
+              </p>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-card">
+                <span class="stat-label">Admins</span>
+                <strong id="statAdmins">0</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Customers</span>
+                <strong id="statCustomers">0</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Orders</span>
+                <strong id="statOrders">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="section-admins" class="admin-section">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Access Management</p>
+                <h2>Admins</h2>
+              </div>
+              <span class="pill">Secure</span>
+            </div>
+            <form id="addAdminForm" class="admin-form">
+              <div class="form-grid">
+                <label>
+                  <span>Name</span>
+                  <input
+                    type="text"
+                    id="adminName"
+                    placeholder="Name"
+                    required
+                  />
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input
+                    type="email"
+                    id="adminEmail"
+                    placeholder="Email"
+                    required
+                  />
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Add Admin</button>
+              </div>
+            </form>
+            <div id="adminsList"></div>
+          </div>
+
+          <div id="section-customers" class="admin-section">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Customer Insights</p>
+                <h2>Customers</h2>
+              </div>
+              <span class="pill">Live</span>
+            </div>
+            <div id="customers"></div>
+          </div>
+
+          <div id="section-orders" class="admin-section">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Order Flow</p>
+                <h2>Orders</h2>
+              </div>
+              <span class="pill">Updated</span>
+            </div>
+            <div id="orders"></div>
+          </div>
+
+          <div id="section-products" class="admin-section">
+            <div class="section-head">
+              <div>
+                <p class="section-kicker">Inventory</p>
+                <h2>Products</h2>
+              </div>
+              <span class="pill">Curated</span>
+            </div>
+            <div id="products"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <section
+      class="subscribe"
+      id="subscribe-section"
+      data-search="newsletter subscribe email updates offers discounts"
+    >
+      <div class="subscribe-box">
+        <h2>Register Now So You Don’t Miss Our Programs</h2>
+        <form
+          class="subscribe-form"
+          action="https://formsubmit.co/Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com"
+          method="POST"
+        >
+          <div class="subscribe-input">
+            <input
+              type="email"
+              name="email"
+              id="subscribeEmail"
+              placeholder="Enter your Email"
+              required
+            /><button type="submit">Subscribe Now</button>
+          </div>
+          <input type="hidden" name="_captcha" value="false" />
+        </form>
+        <div id="subscribePopup" class="popup">
+          <div class="popup-content">
+            <h3>Subscribed Successfully 🎉</h3>
+            <p>Thanks for subscribing!</p>
+            <button onclick="closeSubscribe()">OK</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="category.html">Category</a
+          ><a href="blog.html">Blogs</a><a href="about.html">About</a
+          ><a href="contact.html">Contact</a
+          ><a href="affiliate.html">Affiliate</a>
+        </div>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a
+          ><a href="#"><i class="fa-brands fa-twitter"></i></a
+          ><a
+            href="https://www.instagram.com/radharaman_bhojnum?utm_source=qr&igsh=b2x2eW9jcDFhbmQ=&igsi=b2x2eW9jcDFhbmQ="
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-instagram"></i
+            ><span>Radharaman Bhojnum on Instagram</span></a
+          ><a
+            href="https://www.instagram.com/viq.online?igsh=cDFoM3JxMThwdDZk&igsi=cDFoM3JxMThwdDZk"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-instagram"></i
+            ><span>VIQ Online on Instagram</span></a
+          ><a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <div class="footer-last">
+          <p>© 2025. All rights reserved.</p>
+          <div class="footer-policy">
+            <a href="#">Terms</a><a href="#">Privacy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

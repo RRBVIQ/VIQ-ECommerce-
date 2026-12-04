@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore Ritu Fitness Hub programs in detail – Yoga Classes, Fitness Sessions, Diet Plans and Weight Management. Move Better. Live Healthier."
+    />
+    <meta name="theme-color" content="#123b35" />
+    <title>Our Programs in Detail | Ritu Fitness Hub</title>
+    <link rel="website icon" type="png" href="image/logoo.png" />
+    <link rel="stylesheet" href="style.css?v=20261125-footer" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =========================================================
+         PROGRAM DETAILS PAGE (yoga.html ki theme par based)
+         Sab kuch ".yoga-page" ke andar hai.
+         ========================================================= */
+      html { scroll-behavior: smooth; }
+
+      .yoga-page {
+        --green: #123b35;
+        --green2: #1e6255;
+        --gold: #d7ad62;
+        --cream: #fbf8f0;
+        --ink: #182b28;
+        --muted: #64736f;
+        --line: #e6e9e5;
+        --soft: #e8f1ec;
+        --shadow: 0 18px 50px rgba(18, 59, 53, 0.12);
+        --radius: 22px;
+        background: #fff;
+        color: var(--ink);
+        line-height: 1.6;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      }
+      .yoga-page * { box-sizing: border-box; }
+      .yoga-page a { color: inherit; text-decoration: none; }
+      .yoga-page p { font-size: 16px; line-height: 1.7; }
+      .yg-container { width: min(1140px, calc(100% - 40px)); margin: 0 auto; }
+
+      /* ---------- Top strip + sub-menu ---------- */
+      .yg-topbar {
+        background: var(--green);
+        color: #fff;
+        font-size: 13px;
+        text-align: center;
+        padding: 9px 16px;
+      }
+      .yg-subnav { background: #fff; border-bottom: 1px solid var(--line); }
+      .yg-subnav-inner {
+        min-height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .yg-brand {
+        font-family: "Poppins", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: var(--green);
+        line-height: 1.1;
+      }
+      .yg-brand span {
+        display: block;
+        font-family: "Inter", sans-serif;
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .yg-links { display: flex; gap: 26px; font-size: 14px; color: #42534f; font-weight: 500; }
+      .yg-links a:hover { color: var(--green2); }
+
+      /* ---------- Buttons ---------- */
+      .yoga-page .yg-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 999px;
+        padding: 13px 22px;
+        background: var(--green);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .yoga-page .yg-btn:hover { background: var(--green2); transform: translateY(-1px); }
+      .yoga-page .yg-btn.gold { background: var(--gold); color: #26342e; }
+      .yoga-page .yg-btn.gold:hover { background: #e2bd78; }
+      .yoga-page .yg-btn.outline-light { background: transparent; color: #fff; border: 1px solid #fff; }
+      .yoga-page .yg-btn.outline-light:hover { background: rgba(255, 255, 255, 0.12); }
+
+      .yg-eyebrow {
+        font-size: 12px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--green2);
+      }
+
+      /* ---------- Page hero ---------- */
+      .yg-page-hero {
+        background:
+          linear-gradient(110deg, rgba(10, 39, 34, 0.88), rgba(10, 39, 34, 0.5)),
+          url("https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=2000&q=85") center/cover;
+        color: #fff;
+        padding: 80px 0 70px;
+      }
+      .yg-page-hero .yg-eyebrow { color: #f0d49d; }
+      .yoga-page .yg-page-hero h1 {
+        font-family: "Poppins", sans-serif;
+        font-size: clamp(36px, 5vw, 58px);
+        line-height: 1.1;
+        letter-spacing: -1.5px;
+        margin: 14px 0;
+        color: #fff;
+      }
+      .yoga-page .yg-page-hero p { color: #f2f5f1; max-width: 620px; font-size: 18px; margin: 0 0 24px; }
+      .yg-crumbs { font-size: 13px; color: #d9e4de; margin-bottom: 18px; }
+      .yg-crumbs a { text-decoration: underline; }
+
+      /* Quick jump chips */
+      .yg-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+      .yg-chips a {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+      .yg-chips a:hover { background: var(--gold); color: #26342e; border-color: var(--gold); }
+
+      /* ---------- Layout: articles + sidebar ---------- */
+      .yg-detail-wrap {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 40px;
+        padding: 70px 0;
+        align-items: start;
+      }
+
+      /* ---------- Program article (blog style) ---------- */
+      .yg-article {
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 8px 25px rgba(20, 50, 43, 0.05);
+        margin-bottom: 40px;
+        scroll-margin-top: 100px;
+      }
+      .yg-article-img { width: 100%; height: 340px; object-fit: cover; display: block; }
+      .yg-article-body { padding: 34px; }
+      .yg-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+      .yg-meta span {
+        background: var(--soft);
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .yoga-page .yg-article h2 {
+        font-family: "Poppins", sans-serif;
+        font-size: clamp(28px, 3.5vw, 38px);
+        letter-spacing: -1px;
+        line-height: 1.15;
+        margin: 10px 0 4px;
+        color: var(--ink);
+      }
+      .yg-tagline { color: var(--green2); font-weight: 600; margin: 0 0 16px; }
+      .yoga-page .yg-article h3 {
+        font-family: "Poppins", sans-serif;
+        font-size: 20px;
+        margin: 30px 0 12px;
+        color: var(--ink);
+      }
+      .yg-article p { color: #44544f; }
+
+      .yg-checks { padding: 0; list-style: none; margin: 0; }
+      .yg-checks li { margin: 12px 0; color: #455650; display: flex; gap: 10px; align-items: flex-start; }
+      .yg-checks li::before {
+        content: "✓";
+        flex: 0 0 24px;
+        display: inline-grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--soft);
+        color: var(--green);
+        font-weight: 900;
+      }
+
+      .yg-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
+      .yg-info {
+        background: var(--cream);
+        border-radius: 16px;
+        padding: 18px;
+      }
+      .yg-info b { display: block; color: var(--green); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+      .yg-info span { font-size: 15px; color: var(--ink); font-weight: 600; }
+
+      .yg-steps { counter-reset: step; padding: 0; list-style: none; margin: 0; }
+      .yg-steps li {
+        counter-increment: step;
+        position: relative;
+        padding: 14px 16px 14px 58px;
+        background: #f8faf8;
+        border-radius: 14px;
+        margin-bottom: 10px;
+        color: #44544f;
+      }
+      .yg-steps li::before {
+        content: counter(step, decimal-leading-zero);
+        position: absolute;
+        left: 16px;
+        top: 14px;
+        font-weight: 800;
+        color: var(--green2);
+      }
+      .yg-steps li strong { color: var(--ink); }
+
+      /* FAQ */
+      .yg-faq details {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-bottom: 10px;
+        background: #fff;
+      }
+      .yg-faq summary { cursor: pointer; font-weight: 700; color: var(--ink); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+      .yg-faq summary::-webkit-details-marker { display: none; }
+      .yg-faq summary::after { content: "+"; color: var(--green2); font-size: 20px; line-height: 1; }
+      .yg-faq details[open] summary::after { content: "–"; }
+      .yg-faq details p { margin: 10px 0 0; font-size: 15px; }
+
+      .yg-note {
+        margin-top: 24px;
+        padding: 14px 16px;
+        border-left: 4px solid var(--gold);
+        background: #fdf7ea;
+        border-radius: 10px;
+        font-size: 14px;
+        color: #5a5040;
+      }
+
+      .yg-article-cta {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 22px;
+        background: var(--green);
+        border-radius: 18px;
+        color: #fff;
+      }
+      .yg-article-cta p { margin: 0; color: #dbe7e1; font-weight: 600; }
+
+      /* ---------- Sidebar ---------- */
+      .yg-sidebar { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 20px; }
+      .yg-side-card {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 22px;
+        background: #fff;
+        box-shadow: 0 8px 25px rgba(20, 50, 43, 0.05);
+      }
+      .yoga-page .yg-side-card h4 { font-family: "Poppins", sans-serif; margin: 0 0 12px; font-size: 18px; color: var(--ink); }
+      .yg-side-links a {
+        display: flex;
+        justify-content: space-between;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 15px;
+        font-weight: 600;
+        color: #42534f;
+      }
+      .yg-side-links a:last-child { border-bottom: 0; }
+      .yg-side-links a:hover { color: var(--green2); }
+      .yg-side-cta { background: var(--green); color: #fff; border: 0; }
+      .yoga-page .yg-side-cta h4 { color: #fff; }
+      .yg-side-cta p { color: #dbe7e1; font-size: 14px; margin: 0 0 16px; }
+      .yg-side-cta .yg-btn { width: 100%; }
+
+      /* ---------- Bottom CTA ---------- */
+      .yg-bottom-cta { padding: 0 0 80px; }
+      .yg-bottom-box {
+        background: var(--cream);
+        border-radius: 28px;
+        padding: 44px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+      }
+      .yoga-page .yg-bottom-box h2 {
+        font-family: "Poppins", sans-serif;
+        font-size: clamp(26px, 3.5vw, 36px);
+        margin: 0 0 6px;
+        color: var(--ink);
+      }
+      .yg-bottom-box p { margin: 0; color: var(--muted); }
+
+      /* ---------- Booking popup (name + email, then booking page) ---------- */
+      .yg-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px; }
+      .yg-modal.is-open { display: flex; }
+      .yg-modal-bg { position: absolute; inset: 0; background: rgba(10, 39, 34, 0.7); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); animation: ygFade 0.25s ease; }
+      .yg-modal-box {
+        position: relative; width: 100%; max-width: 440px; padding: 34px 30px 26px; border-radius: 24px;
+        background: #fff; border-top: 6px solid var(--gold); box-shadow: 0 40px 80px rgba(10, 39, 34, 0.35); animation: ygPop 0.3s ease;
+      }
+      @keyframes ygFade { from { opacity: 0; } }
+      @keyframes ygPop { from { opacity: 0; transform: translateY(20px) scale(0.96); } }
+      .yoga-page .yg-modal-x {
+        position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+        font-size: 24px; line-height: 1; color: var(--green); background: #eef3ef;
+      }
+      .yoga-page .yg-modal-x:hover { background: #e0eae3; }
+      .yg-modal-box .yg-eyebrow { color: var(--green2); padding-right: 40px; }
+      .yoga-page .yg-modal-box h2 { font-size: 28px; margin: 8px 0 6px; }
+      .yoga-page .yg-modal-box .yg-modal-sub { margin: 0 0 20px; font-size: 15px; color: var(--muted); }
+      .yoga-page .yg-modal-box label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #33443f; }
+      .yoga-page .yg-modal-box input {
+        display: block; width: 100%; height: 50px; margin: 0 0 16px; padding: 0 16px;
+        border: 1px solid #dce3de; border-radius: 12px; background: #fff; outline: none;
+        font: inherit; font-size: 15px; color: var(--ink); transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .yoga-page .yg-modal-box input::placeholder { color: #9aa6a2; }
+      .yoga-page .yg-modal-box input:focus { border-color: var(--green2); box-shadow: 0 0 0 3px rgba(30, 98, 85, 0.12); }
+      .yoga-page .yg-modal-box input.is-bad { border-color: #d64545; box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.12); }
+      .yoga-page .yg-modal-err { min-height: 20px; margin: -6px 0 10px; font-size: 14px; color: #a12626; }
+      .yoga-page .yg-modal-box .yg-btn { width: 100%; padding: 15px 22px; font-size: 16px; }
+      .yoga-page .yg-modal-box .yg-btn[disabled] { opacity: 0.7; cursor: wait; transform: none; }
+      .yoga-page .yg-modal-note { display: block; margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
+      @media (max-width: 560px) { .yg-modal-box { padding: 30px 20px 22px; border-radius: 20px; } .yoga-page .yg-modal-box h2 { font-size: 24px; } }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 950px) {
+        .yg-detail-wrap { grid-template-columns: 1fr; }
+        .yg-sidebar { position: static; }
+      }
+      @media (max-width: 850px) {
+        .yg-links { display: none; }
+      }
+      @media (max-width: 600px) {
+        .yg-container { width: min(100% - 28px, 1140px); }
+        .yg-brand { font-size: 19px; }
+        .yoga-page .yg-subnav .yg-btn { padding: 10px 16px; font-size: 13px; }
+        .yg-page-hero { padding: 60px 0 50px; }
+        .yoga-page .yg-page-hero p { font-size: 16px; }
+        .yg-detail-wrap { padding: 44px 0; }
+        .yg-article-img { height: 220px; }
+        .yg-article-body { padding: 22px; }
+        .yg-info-grid { grid-template-columns: 1fr; }
+        .yg-article-cta, .yg-bottom-box { display: block; }
+        .yg-article-cta .yg-btn, .yg-bottom-box .yg-btn { width: 100%; margin-top: 14px; }
+        .yg-bottom-box { padding: 28px; }
+      }
+
+      /* =========================================================
+         GREEN THEME (header / footer) — yoga.html jaisa
+         ========================================================= */
+      body.yoga-body .header {
+        background: linear-gradient(135deg, #0b2a26 0%, #123b35 55%, #1a4a42 100%);
+        box-shadow: 0 12px 30px rgba(10, 39, 34, 0.25);
+      }
+      body.yoga-body .header.scrolled {
+        background: rgba(11, 42, 38, 0.97);
+        box-shadow: 0 10px 25px rgba(10, 39, 34, 0.3);
+      }
+      @media (max-width: 768px) {
+        body.yoga-body .nav { background: #123b35; }
+      }
+      body.yoga-body .subscribe { background: linear-gradient(180deg, #f3f7f4 0%, #e8efea 100%); }
+      body.yoga-body .subscribe-box { background: #123b35; }
+      body.yoga-body .subscribe-input button { color: #123b35; }
+      body.yoga-body .footer-last {
+        background: #0d2d28;
+        box-shadow: 0 18px 40px rgba(10, 39, 34, 0.22);
+      }
+      body.yoga-body .social-icons a:hover i { color: #1e6255; }
+      body.yoga-body .header-right .account-link:hover,
+      body.yoga-body .header-right .cart:hover,
+      body.yoga-body .footer-last .policy-footer-group a:hover {
+        color: #d7ad62 !important;
+      }
+    </style>
+  </head>
+  <body class="yoga-body">
+    <!-- ================= SITE HEADER (same as other pages) ================= -->
+    <header class="header">
+      <div class="logo">
+        <img src="image/logoo.png" alt="Logo" />
+        <span class="company-name">VIQ Commerce</span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products..." />
+        <div id="searchSuggestions" class="search-suggestions"></div>
+      </div>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="category.html">Category</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="affiliate.html">Affiliate</a>
+      </nav>
+
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+
+      <div class="header-right">
+        <a href="signin.html" class="account-link">👤 Account</a>
+        <div class="cart">
+          🛒 Cart
+          <span class="cart-count">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= PROGRAM DETAILS CONTENT ================= -->
+    <main class="yoga-page">
+      <div class="yg-topbar">Yoga • Fitness • Wellness — Fit • Healthy • Happy</div>
+
+      <!-- Sub-menu -->
+      <div class="yg-subnav">
+        <div class="yg-container yg-subnav-inner">
+          <a class="yg-brand" href="yoga.html">Ritu Fitness Hub <span>FIT • HEALTHY • HAPPY</span></a>
+          <nav class="yg-links" aria-label="Page links">
+            <a href="yoga.html">Home</a>
+            <a href="yoga.html#workshops">Programs</a>
+            <a href="yoga.html#why-viq">About</a>
+            <a href="yoga.html#register">Contact</a>
+          </nav>
+          <a class="yg-btn" href="yoga.html#register">Book Now</a>
+        </div>
+      </div>
+
+      <!-- PAGE HERO -->
+      <section class="yg-page-hero" id="top">
+        <div class="yg-container">
+          <div class="yg-crumbs"><a href="yoga.html">Home</a> / Programs</div>
+          <div class="yg-eyebrow">Our Programs</div>
+          <h1>Find the Program<br />That Suits You Best</h1>
+          <p>
+            Yoga, fitness and diet plans to help you achieve your health &amp;
+            wellness goals — at your own pace. Read the details of each program below.
+          </p>
+          <div class="yg-chips">
+            <a href="#yoga-classes">Yoga Classes</a>
+            <a href="#fitness-sessions">Fitness Sessions</a>
+            <a href="#diet-plans">Diet Plans</a>
+            <a href="#weight-management">Weight Management</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="yg-container yg-detail-wrap">
+        <!-- ================= ARTICLES ================= -->
+        <div>
+          <!-- ---------- YOGA CLASSES ---------- -->
+          <article class="yg-article" id="yoga-classes">
+            <img
+              class="yg-article-img"
+              src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1400&q=80"
+              alt="Yoga classes with Ritu"
+              loading="lazy"
+            />
+            <div class="yg-article-body">
+              <div class="yg-eyebrow">Program 01</div>
+              <h2>Yoga Classes</h2>
+              <p class="yg-tagline">Basic to Advance (Yoga for all ages)</p>
+              <div class="yg-meta">
+                <span>Online</span>
+                <span>Beginner to Advance</span>
+                <span>All age groups</span>
+              </div>
+
+              <p>
+                Our yoga classes are designed for everyone, whether you are rolling
+                out a mat for the first time or want to deepen an existing practice.
+                Each session combines asanas, breathing (pranayama) and relaxation so
+                you build flexibility, strength and a calmer mind step by step.
+              </p>
+
+              <h3>Benefits</h3>
+              <ul class="yg-checks">
+                <li>Improves flexibility, posture and balance</li>
+                <li>Builds core strength and body awareness</li>
+                <li>Helps reduce stress and improves sleep</li>
+                <li>Breathing practices for better focus and energy</li>
+                <li>Gentle on joints and suitable for all ages</li>
+              </ul>
+
+              <h3>What you will learn</h3>
+              <ol class="yg-steps">
+                <li><strong>Foundations:</strong> basic asanas, correct alignment and safe warm-up.</li>
+                <li><strong>Pranayama:</strong> simple breathing techniques for calm and energy.</li>
+                <li><strong>Flow &amp; strength:</strong> Surya Namaskar and standing sequences.</li>
+                <li><strong>Advance practice:</strong> balance poses and longer holds as you progress.</li>
+                <li><strong>Relaxation:</strong> guided meditation and Shavasana to end each class.</li>
+              </ol>
+
+              <h3>Program details</h3>
+              <div class="yg-info-grid">
+                <div class="yg-info"><b>Who it's for</b><span>Kids, adults &amp; seniors</span></div>
+                <div class="yg-info"><b>Level</b><span>Basic to Advance</span></div>
+                <div class="yg-info"><b>Format</b><span>Online</span></div>
+              </div>
+
+              <h3>FAQs</h3>
+              <div class="yg-faq">
+                <details>
+                  <summary>I have never done yoga. Can I join?</summary>
+                  <p>Yes. Classes start from the basics and every pose has an easier variation.</p>
+                </details>
+                <details>
+                  <summary>What do I need for the class?</summary>
+                  <p>A yoga mat, comfortable clothes and a bottle of water. Avoid a heavy meal before the session.</p>
+                </details>
+              </div>
+
+              <div class="yg-article-cta">
+                <p>Ready to start your yoga journey?</p>
+                <a
+                  class="yg-btn gold yg-book"
+                  href="https://rrbvisioniq.obizee.com/products/6ae6f7dc3d1c3c68719528df?subdomain=rrbvisioniq"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Book Your Session →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ---------- FITNESS SESSIONS ---------- -->
+          <article class="yg-article" id="fitness-sessions">
+            <img
+              class="yg-article-img"
+              src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1400&q=80"
+              alt="Fitness sessions"
+              loading="lazy"
+            />
+            <div class="yg-article-body">
+              <div class="yg-eyebrow">Program 02</div>
+              <h2>Fitness Sessions</h2>
+              <p class="yg-tagline">Build Strength &amp; Boost Energy</p>
+              <div class="yg-meta">
+                <span>Online</span>
+                <span>Strength + Cardio</span>
+                <span>Home-friendly</span>
+              </div>
+
+              <p>
+                Our fitness sessions mix strength training, cardio and mobility work
+                to make you stronger and more energetic. Workouts are easy to follow,
+                effective and can be done with minimal equipment, so you can train at
+                home or with us in person.
+              </p>
+
+              <h3>Benefits</h3>
+              <ul class="yg-checks">
+                <li>Builds muscle strength and stamina</li>
+                <li>Boosts daily energy levels</li>
+                <li>Supports a healthy heart and metabolism</li>
+                <li>Improves mobility and reduces stiffness</li>
+                <li>Keeps you motivated with guided routines</li>
+              </ul>
+
+              <h3>What a session looks like</h3>
+              <ol class="yg-steps">
+                <li><strong>Warm-up:</strong> light movement to prepare joints and muscles.</li>
+                <li><strong>Strength block:</strong> bodyweight or dumbbell exercises.</li>
+                <li><strong>Cardio block:</strong> fun, low to moderate intensity intervals.</li>
+                <li><strong>Core work:</strong> exercises for a strong, stable core.</li>
+                <li><strong>Cool-down:</strong> stretching to help recovery.</li>
+              </ol>
+
+              <h3>Program details</h3>
+              <div class="yg-info-grid">
+                <div class="yg-info"><b>Who it's for</b><span>Beginners &amp; regulars</span></div>
+                <div class="yg-info"><b>Equipment</b><span>Mat, optional dumbbells</span></div>
+                <div class="yg-info"><b>Format</b><span>Online</span></div>
+              </div>
+
+              <h3>FAQs</h3>
+              <div class="yg-faq">
+                <details>
+                  <summary>Do I need a gym membership?</summary>
+                  <p>No. Most workouts use bodyweight and can be done at home.</p>
+                </details>
+                <details>
+                  <summary>I am not very fit right now. Is that okay?</summary>
+                  <p>Absolutely. Every exercise is adjusted to your current level and progresses gradually.</p>
+                </details>
+              </div>
+
+              <div class="yg-article-cta">
+                <p>Let's build your strength together.</p>
+                <a
+                  class="yg-btn gold yg-book"
+                  href="https://rrbvisioniq.obizee.com/products/6ae6f7dc3d1c3c68719528df?subdomain=rrbvisioniq"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Book Your Session →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ---------- DIET PLANS ---------- -->
+          <article class="yg-article" id="diet-plans">
+            <img
+              class="yg-article-img"
+              src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1400&q=80"
+              alt="Healthy diet plan"
+              loading="lazy"
+            />
+            <div class="yg-article-body">
+              <div class="yg-eyebrow">Program 03</div>
+              <h2>Diet Plans</h2>
+              <p class="yg-tagline">Eat Healthy, Feel Great</p>
+              <div class="yg-meta">
+                <span>Customized</span>
+                <span>Indian home food</span>
+                <span>Veg &amp; non-veg options</span>
+              </div>
+
+              <p>
+                Healthy eating doesn't have to be boring or complicated. Our
+                customized diet plans are built around simple, home-cooked Indian
+                food, your routine and your goals, so you can eat well, feel lighter
+                and stay consistent without crash dieting.
+              </p>
+
+              <h3>Benefits</h3>
+              <ul class="yg-checks">
+                <li>Plans made around your lifestyle and food preferences</li>
+                <li>Balanced meals with the right mix of nutrients</li>
+                <li>Better digestion and steady energy through the day</li>
+                <li>Easy recipes using everyday ingredients</li>
+                <li>Builds healthy habits that last</li>
+              </ul>
+
+              <h3>How it works</h3>
+              <ol class="yg-steps">
+                <li><strong>Consultation:</strong> we understand your routine, goals and food choices.</li>
+                <li><strong>Your plan:</strong> a simple, customized meal plan you can follow.</li>
+                <li><strong>Guidance:</strong> tips on portions, hydration and smart swaps.</li>
+                <li><strong>Check-ins:</strong> regular follow-ups to review and adjust the plan.</li>
+              </ol>
+
+              <h3>Program details</h3>
+              <div class="yg-info-grid">
+                <div class="yg-info"><b>Who it's for</b><span>Anyone wanting to eat better</span></div>
+                <div class="yg-info"><b>Food type</b><span>Veg, non-veg, Jain</span></div>
+                <div class="yg-info"><b>Format</b><span>Online consultation</span></div>
+              </div>
+
+              <h3>FAQs</h3>
+              <div class="yg-faq">
+                <details>
+                  <summary>Will I have to stop eating my favourite foods?</summary>
+                  <p>No. The focus is on balance and portions, not on banning foods.</p>
+                </details>
+                <details>
+                  <summary>Is the plan the same for everyone?</summary>
+                  <p>No. Every plan is customized to your routine, preferences and goals.</p>
+                </details>
+              </div>
+
+              <p class="yg-note">
+                If you have a medical condition (such as diabetes, thyroid or blood
+                pressure issues), are pregnant, or take regular medication, please
+                consult your doctor before making changes to your diet.
+              </p>
+
+              <div class="yg-article-cta">
+                <p>Get a plan made just for you.</p>
+                <a
+                  class="yg-btn gold yg-book"
+                  href="https://rrbvisioniq.obizee.com/products/6ae6f7dc3d1c3c68719528df?subdomain=rrbvisioniq"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Book Your Session →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ---------- WEIGHT MANAGEMENT ---------- -->
+          <article class="yg-article" id="weight-management">
+            <img
+              class="yg-article-img"
+              src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=1400&q=80"
+              alt="Weight management program"
+              loading="lazy"
+            />
+            <div class="yg-article-body">
+              <div class="yg-eyebrow">Program 04</div>
+              <h2>Weight Management</h2>
+              <p class="yg-tagline">Lose or Gain Weight Naturally</p>
+              <div class="yg-meta">
+                <span>Yoga + Fitness + Diet</span>
+                <span>Weight loss &amp; gain</span>
+                <span>Progress tracking</span>
+              </div>
+
+              <p>
+                Whether you want to lose weight or gain healthy weight, this program
+                brings together yoga, fitness and a customized diet plan. The focus is
+                on natural, steady and sustainable results, with no shortcuts and no
+                extreme dieting.
+              </p>
+
+              <h3>Benefits</h3>
+              <ul class="yg-checks">
+                <li>A complete plan combining workouts and nutrition</li>
+                <li>Healthy, gradual and sustainable progress</li>
+                <li>Improved energy, confidence and body shape</li>
+                <li>Regular motivation and support to stay on track</li>
+                <li>Visible results with consistent effort</li>
+              </ul>
+
+              <h3>Your journey</h3>
+              <ol class="yg-steps">
+                <li><strong>Assessment:</strong> we understand your current routine and your goal.</li>
+                <li><strong>Custom plan:</strong> workouts and meals designed for weight loss or gain.</li>
+                <li><strong>Guided sessions:</strong> yoga and fitness classes with Ritu.</li>
+                <li><strong>Tracking:</strong> regular check-ins to measure progress.</li>
+                <li><strong>Adjust &amp; maintain:</strong> fine-tune the plan and build lasting habits.</li>
+              </ol>
+
+              <h3>Program details</h3>
+              <div class="yg-info-grid">
+                <div class="yg-info"><b>Who it's for</b><span>Weight loss or healthy gain</span></div>
+                <div class="yg-info"><b>Includes</b><span>Workouts + diet plan</span></div>
+                <div class="yg-info"><b>Format</b><span>Online</span></div>
+              </div>
+
+              <h3>FAQs</h3>
+              <div class="yg-faq">
+                <details>
+                  <summary>How soon will I see results?</summary>
+                  <p>Results differ for each person and depend on consistency. We focus on steady, healthy progress rather than quick fixes.</p>
+                </details>
+                <details>
+                  <summary>Can this program help me gain weight too?</summary>
+                  <p>Yes. The plan is customized for healthy weight gain with strength training and balanced nutrition.</p>
+                </details>
+              </div>
+
+              <p class="yg-note">
+                Please consult your doctor before starting if you have any medical
+                condition, injury, or are pregnant.
+              </p>
+
+              <div class="yg-article-cta">
+                <p>Start your transformation today.</p>
+                <a
+                  class="yg-btn gold yg-book"
+                  href="https://rrbvisioniq.obizee.com/products/6ae6f7dc3d1c3c68719528df?subdomain=rrbvisioniq"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Book Your Session →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="yg-sidebar">
+          <div class="yg-side-card">
+            <h4>Our Programs</h4>
+            <nav class="yg-side-links" aria-label="Programs">
+              <a href="#yoga-classes">Yoga Classes <span>→</span></a>
+              <a href="#fitness-sessions">Fitness Sessions <span>→</span></a>
+              <a href="#diet-plans">Diet Plans <span>→</span></a>
+              <a href="#weight-management">Weight Management <span>→</span></a>
+            </nav>
+          </div>
+
+          <div class="yg-side-card">
+            <h4>Why Choose Ritu Fitness Hub?</h4>
+            <ul class="yg-checks">
+              <li>Easy &amp; Effective Workouts</li>
+              <li>Customized Diet Plans</li>
+              <li>Motivation &amp; Support</li>
+              <li>Visible Results</li>
+            </ul>
+          </div>
+
+          <div class="yg-side-card yg-side-cta">
+            <h4>Your Wellness, Our Priority</h4>
+            <p>Let&rsquo;s take the first step towards a healthier and happier you!</p>
+            <a class="yg-btn gold" href="yoga.html#register">Book Now →</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- BOTTOM CTA -->
+      <section class="yg-bottom-cta">
+        <div class="yg-container">
+          <div class="yg-bottom-box">
+            <div>
+              <h2>Not sure which program is right for you?</h2>
+              <p>Share your goal with us and Ritu will help you choose the best plan.</p>
+            </div>
+            <a
+              class="yg-btn"
+              href="https://rrbvisioniq.obizee.com/products/6ae6f7dc3d1c3c68719528df?subdomain=rrbvisioniq"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Book Your Session →</a>
+          </div>
+        </div>
+      </section>
+      <!-- BOOKING POPUP: name + email go to the owner's inbox, then the visitor goes to the booking page -->
+      <div class="yg-modal" id="ygModal" aria-hidden="true">
+        <div class="yg-modal-bg" data-close></div>
+        <div class="yg-modal-box" role="dialog" aria-modal="true" aria-labelledby="ygModalTitle">
+          <button type="button" class="yg-modal-x" data-close aria-label="Close">&times;</button>
+          <div class="yg-eyebrow">Fit with Ritu</div>
+          <h2 id="ygModalTitle">Book Your Session</h2>
+          <p class="yg-modal-sub">Enter your details and we will take you to the booking page.</p>
+          <form id="ygBookForm" novalidate>
+            <label for="ygName">Your name</label>
+            <input type="text" id="ygName" name="name" placeholder="Your full name" autocomplete="name" maxlength="100" required />
+            <label for="ygEmail">Email ID</label>
+            <input type="email" id="ygEmail" name="email" placeholder="you@example.com" autocomplete="email" maxlength="150" required />
+            <p class="yg-modal-err" id="ygErr" role="alert"></p>
+            <button type="submit" class="yg-btn gold" id="ygSubmit">Continue to booking →</button>
+            <small class="yg-modal-note">🔒 Your details are safe with us.</small>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER (same as other pages) ================= -->
+    <section
+      class="subscribe"
+      id="subscribe-section"
+      data-search="newsletter subscribe email updates offers discounts policies privacy terms shipping refund"
+    >
+      <div class="subscribe-box">
+        <h2>Register Now So You Don&rsquo;t Miss Our Programs</h2>
+        <form class="subscribe-form" action="https://formsubmit.co/Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com" method="POST">
+          <div class="subscribe-input">
+            <input type="email" name="email" id="subscribeEmail" placeholder="Enter your Email" required />
+            <button type="submit">Subscribe Now</button>
+          </div>
+          <input type="hidden" name="_captcha" value="false" />
+        </form>
+        <div id="subscribePopup" class="popup">
+          <div class="popup-content">
+            <h3>Subscribed Successfully 🎉</h3>
+            <p>Thanks for subscribing!</p>
+            <button onclick="closeSubscribe()">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="category.html">Category</a>
+          <a href="blog.html">Blogs</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="affiliate.html">Affiliate</a>
+        </div>
+
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="https://www.instagram.com/radharaman_bhojnum" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>Radharaman Bhojnum</span></a>
+          <a href="https://www.instagram.com/viq.online" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>VIQ Online</span></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+
+        <footer class="footer-last">
+          <div class="footer-policy">
+            <nav class="policy-footer-group" aria-label="Policies">
+              <h4>Policies</h4>
+              <a href="shipping-delivery-policy.html">Shipping &amp; Delivery Policy</a>
+              <a href="cancellation-refund-policy.html">Cancellation &amp; Refund Policy</a>
+              <a href="terms-conditions.html">Terms &amp; Conditions</a>
+              <a href="privacy-policy.html">Privacy Policy</a>
+              <a href="privacy-choices.html">Your Privacy Choices</a>
+            </nav>
+
+            <address class="policy-footer-group">
+              <h4>Contact Us</h4>
+              <span>RRB VISIONIQ</span>
+              <a href="https://maps.google.com/?q=721,+Palam+Vihar,+Pakhowal+Road,+Ludhiana,+Punjab+142022,+India" target="_blank" rel="noopener noreferrer">721, Palam Vihar, Pakhowal Road, Ludhiana, Punjab - 142022, India</a>
+              <a href="mailto:Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com">Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com</a>
+              <a href="tel:+917986987141, +917717433269">+91 7986987141, +91 7717433269</a>
+              <span>Monday to Saturday, 10:00 AM to 6:00 PM IST</span>
+              <a href="contact.html">Contact Us</a>
+            </address>
+          </div>
+          <p>&copy; 2026 RRB VISIONIQ. All rights reserved.</p>
+        </footer>
+      </div>
+    </section>
+    <!-- ================= FOOTER END ================= -->
+
+    <a
+      href="https://wa.me/919876543210"
+      class="whatsapp-btn"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat on WhatsApp"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+
+    <!-- ================= BOOKING POPUP SCRIPT ================= -->
+    <script>
+      (function () {
+        // Name + email are emailed here (via FormSubmit), then the visitor goes to the booking page.
+        var LEAD_EMAIL = "sahiljaitwani72@gmail.com";
+
+        var modal = document.getElementById("ygModal");
+        if (!modal) return;
+        var form = document.getElementById("ygBookForm");
+        var nameIn = document.getElementById("ygName");
+        var mailIn = document.getElementById("ygEmail");
+        var err = document.getElementById("ygErr");
+        var sub = document.getElementById("ygSubmit");
+        var bookUrl = "", lastFocus = null;
+
+        function openModal(url) {
+          bookUrl = url; lastFocus = document.activeElement;
+          err.textContent = ""; nameIn.classList.remove("is-bad"); mailIn.classList.remove("is-bad");
+          sub.disabled = false; sub.textContent = "Continue to booking →";
+          modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
+          document.documentElement.style.overflow = "hidden";
+          setTimeout(function () { nameIn.focus(); }, 50);
+        }
+        function closeModal() {
+          modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true");
+          document.documentElement.style.overflow = "";
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+
+        // Every "Book Your Session" button opens the popup (capture phase, so other scripts can't block it)
+        window.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest("a.yg-book");
+          if (!a) return;
+          e.preventDefault(); e.stopImmediatePropagation();
+          openModal(a.href);
+        }, true);
+        [].forEach.call(modal.querySelectorAll("[data-close]"), function (b) { b.addEventListener("click", closeModal); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal(); });
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = nameIn.value.trim(), email = mailIn.value.trim(), ok = true;
+          nameIn.classList.remove("is-bad"); mailIn.classList.remove("is-bad"); err.textContent = "";
+          if (name.length < 2) { nameIn.classList.add("is-bad"); ok = false; }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { mailIn.classList.add("is-bad"); ok = false; }
+          if (!ok) { err.textContent = "Please enter your name and a valid email ID."; return; }
+
+          sub.disabled = true; sub.textContent = "Please wait…";
+          var done = false;
+          var finish = function () { if (done) return; done = true; window.location.href = bookUrl; };
+          setTimeout(finish, 4000); // never keep the visitor waiting more than 4 seconds
+          fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, {
+            method: "POST", keepalive: true,
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              name: name, email: email,
+              _subject: "New Ritu Fitness Hub booking lead: " + name,
+              _template: "table", _captcha: "false",
+              source: "Program details page · Book Your Session",
+              page: window.location.href
+            })
+          }).then(finish, finish);
+        });
+      })();
+    </script>
+
+  </body>
+</html>

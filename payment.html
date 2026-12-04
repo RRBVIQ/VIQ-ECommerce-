@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Payment</title>
+    <link rel="stylesheet" href="payment.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="website icon" type="png" href="image/logoo.png" />
+  </head>
+  <body>
+    <div class="payment-box">
+      <h2>Select Payment Method</h2>
+
+      <!-- UPI OPTIONS -->
+      <div class="upi-options">
+        <button onclick="selectUPI('paytm')">Paytm</button>
+        <button onclick="selectUPI('phonepe')">PhonePe</button>
+        <button onclick="selectUPI('gpay')">Google Pay</button>
+      </div>
+
+      <!-- QR CODE -->
+      <div class="qr-box">
+        <img id="qrImg" />
+        <p>Scan & Pay</p>
+      </div>
+
+      <h3>Total: <span id="totalAmount">₹0</span></h3>
+
+      <!-- ✅ STATUS TEXT -->
+      <p id="statusText" style="margin: 10px; font-weight: bold"></p>
+
+      <!-- ✅ FINAL BUTTON -->
+      <button class="pay-btn" onclick="completePayment()">
+        Confirm Payment
+      </button>
+    </div>
+
+    <!-- FOOTER -->
+    <section
+      class="subscribe"
+      id="subscribe-section"
+      data-search="newsletter subscribe email updates offers discounts"
+    >
+      <div class="subscribe-box">
+        <h2>Register Now So You Don’t Miss Our Programs</h2>
+        <form
+          class="subscribe-form"
+          action="https://formsubmit.co/Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com"
+          method="POST"
+        >
+          <div class="subscribe-input">
+            <input
+              type="email"
+              name="email"
+              id="subscribeEmail"
+              placeholder="Enter your Email"
+              required
+            /><button type="submit">Subscribe Now</button>
+          </div>
+          <input type="hidden" name="_captcha" value="false" />
+        </form>
+        <div id="subscribePopup" class="popup">
+          <div class="popup-content">
+            <h3>Subscribed Successfully 🎉</h3>
+            <p>Thanks for subscribing!</p>
+            <button onclick="closeSubscribe()">OK</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="category.html">Category</a
+          ><a href="blog.html">Blogs</a><a href="about.html">About</a
+          ><a href="contact.html">Contact</a
+          ><a href="affiliate.html">Affiliate</a>
+        </div>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a
+          ><a href="#"><i class="fa-brands fa-twitter"></i></a
+          ><a
+            href="https://www.instagram.com/radharaman_bhojnum?utm_source=qr&igsh=b2x2eW9jcDFhbmQ=&igsi=b2x2eW9jcDFhbmQ="
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-instagram"></i
+            ><span>Radharaman Bhojnum on Instagram</span></a
+          ><a
+            href="https://www.instagram.com/viq.online?igsh=cDFoM3JxMThwdDZk&igsi=cDFoM3JxMThwdDZk"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-instagram"></i
+            ><span>VIQ Online on Instagram</span></a
+          ><a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <div class="footer-last">
+          <p>© 2025. All rights reserved.</p>
+          <div class="footer-policy">
+            <a href="#">Terms</a><a href="#">Privacy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="payment.js"></script>
+
+    <!-- EMAILJS -->
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+      (function () {
+        emailjs.init("K-CUkf1YxXfney8r8");
+      })();
+
+      function sendEmail() {
+        emailjs
+          .send("service_id", "template_id", {
+            order_id: localStorage.getItem("orderID"),
+            amount: localStorage.getItem("orderAmount"),
+            to_email: "Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com",
+          })
+          .then(() => {
+            console.log("Email Sent ✅");
+          });
+      }
+    </script>
+  </body>
+
+  <header class="header">
+    <div class="logo">
+      <img src="image/logoo.png" alt="Logo" />
+      <span class="company-name">VIQ Commerce</span>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search products..." />
+      <div id="searchSuggestions" class="search-suggestions"></div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="category.html">Category</a>
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="affiliate.html">Affiliate</a>
+    </nav>
+    <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="header-right">
+      <a href="signin.html" class="account-link">👤 Account</a>
+      <div class="cart">🛒 Cart <span class="cart-count">0</span></div>
+    </div>
+  </header>
+</html>

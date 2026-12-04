@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VIQ COMMERCE</title>
+    <link rel="website icon" type="png" href="image/logoo.png" />
+
+    <link rel="stylesheet" href="style.css?v=20261125-footer" />
+    <link rel="stylesheet" href="contact.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <img src="image/logoo.png" alt="Logo" />
+        <span class="company-name">VIQ Commerce</span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products..." />
+        <div id="searchSuggestions" class="search-suggestions"></div>
+      </div>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="category.html">Category</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="affiliate.html">Affiliate</a>
+      </nav>
+
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+
+      <div class="header-right">
+        <a href="signin.html" class="account-link">👤 Account</a>
+        <div class="cart">
+          🛒 Cart
+          <span class="cart-count">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO WRAPPER -->
+    <section
+      class="hero-wrapper"
+      id="hero-section"
+      data-name="hero section contact page get in touch message team map"
+    >
+      <!-- BACKGROUND -->
+      <div class="bg-slider">
+        <img src="image/contact bg.jpg" class="active" />
+      </div>
+
+      <!-- HERO CONTENT -->
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Contact Us</h1>
+          <p>
+            RRB VisionIQ is ready to provide the right <br />solution according
+            to your needs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="contact-section"
+      id="contact-section"
+      data-search="contact get in touch map location address phone email opening hours"
+    >
+      <!-- LEFT SIDE -->
+      <div class="contact-left">
+        <p class="small-title">GET IN TOUCH</p>
+        <h2>
+          Let’s Connect — Visit Us<br />
+          or Drop a Message
+        </h2>
+
+        <h3>Our Office</h3>
+
+        <div class="contact-info">
+          <p>
+            <i class="fa-regular fa-map"></i> 721, Palam Vihar, Pakhowal Road,
+            Ludhiana
+          </p>
+          <p><i class="fa-regular fa-envelope"></i> Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com</p>
+          <p><i class="fa-solid fa-phone"></i> +91 7986987141, +91 7717433269</p>
+          <p>
+            <i class="fa-regular fa-clock"></i> Monday to Saturday: 10:00 AM - 6:00 PM
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE (MAP) -->
+      <div class="contact-right">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d109600.50868003444!2d75.71980291725235!3d30.858229959366398!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1s721%20Palam%20Vihar%20%2C%20Pakhowal%20Road%2C%20Ludhiana%2C%20Punjab%2C%20Ludhiana%2C%20Punjab%2C%20India%20142022!5e0!3m2!1sen!2sin!4v1774692958258!5m2!1sen!2sin"
+          width="100%"
+          height="100%"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+    <section
+      class="message-section"
+      id="message-section"
+      data-search="message leave a message start conversation"
+    >
+      <!-- LEFT FORM -->
+      <div class="message-left">
+        <p class="small-title">LEAVE A MESSAGE</p>
+        <h2>Start a Conversation With Us</h2>
+
+        <form
+          id="contactForm"
+          action="https://formsubmit.co/Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com"
+          method="POST"
+        >
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="E-mail" required />
+          <input type="text" name="subject" placeholder="Subject" />
+          <textarea
+            name="message"
+            placeholder="Your Message"
+            required
+          ></textarea>
+
+          <!-- ✅ HIDDEN SETTINGS -->
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+
+          <button type="submit">Submit</button>
+        </form>
+
+        <!-- ✅ ADD POPUP HERE -->
+        <div id="successPopup" class="popup">
+          <div class="popup-content">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3>Message Sent!</h3>
+            <p>We’ll get back to you soon.</p>
+            <button onclick="closePopup()">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT TEAM -->
+      <div class="message-right">
+        <div class="team-member">
+          <img src="image/user4.jpg" />
+          <div>
+            <h4>John Doe</h4>
+            <p>Senior Marketing Manager</p>
+            <span>Phone: +000 123 000 77 88</span><br />
+            <span>Email: contact@example.com</span>
+          </div>
+        </div>
+
+        <div class="team-member">
+          <img src="image/user4.jpg" />
+          <div>
+            <h4>William Smith</h4>
+            <p>Senior Marketing Manager</p>
+            <span>Phone: +000 123 000 77 88</span><br />
+            <span>Email: contact@example.com</span>
+          </div>
+        </div>
+
+        <div class="team-member">
+          <img src="image/user4.jpg" />
+          <div>
+            <h4>Emma Stone</h4>
+            <p>Senior Marketing Manager</p>
+            <span>Phone: +000 123 000 77 88</span><br />
+            <span>Email: contact@example.com</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="instagram-section" aria-labelledby="instagram-title">
+      <p class="small-title">FOLLOW US</p>
+      <h2 id="instagram-title">Connect With Us on Instagram</h2>
+      <div class="instagram-links">
+        <a
+          href="https://www.instagram.com/radharaman_bhojnum?utm_source=qr&igsh=b2x2eW9jcDFhbmQ=&igsi=b2x2eW9jcDFhbmQ="
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fa-brands fa-instagram"></i>
+          <span>Radharaman Bhojnum on Instagram</span>
+        </a>
+        <a
+          href="https://www.instagram.com/viq.online?igsh=cDFoM3JxMThwdDZk&igsi=cDFoM3JxMThwdDZk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fa-brands fa-instagram"></i>
+          <span>VIQ Online on Instagram</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER (NAYA) ================= -->
+    <section
+      class="subscribe"
+      id="subscribe-section"
+      data-search="newsletter subscribe email updates offers discounts policies privacy terms shipping refund"
+    >
+      <div class="subscribe-box">
+        <h2>Register Now So You Don&rsquo;t Miss Our Programs</h2>
+        <form class="subscribe-form" action="https://formsubmit.co/Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com" method="POST">
+          <div class="subscribe-input">
+            <input type="email" name="email" id="subscribeEmail" placeholder="Enter your Email" required />
+            <button type="submit">Subscribe Now</button>
+          </div>
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+        </form>
+        <div id="subscribePopup" class="popup">
+          <div class="popup-content">
+            <h3>Subscribed Successfully 🎉</h3>
+            <p>Thanks for subscribing!</p>
+            <button onclick="closeSubscribe()">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="category.html">Category</a>
+          <a href="blog.html">Blogs</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="affiliate.html">Affiliate</a>
+        </div>
+
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="https://www.instagram.com/radharaman_bhojnum" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>Radharaman Bhojnum</span></a>
+          <a href="https://www.instagram.com/viq.online" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>VIQ Online</span></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+
+        <footer class="footer-last">
+          <div class="footer-policy">
+            <nav class="policy-footer-group" aria-label="Policies">
+              <h4>Policies</h4>
+              <a href="shipping-delivery-policy.html">Shipping &amp; Delivery Policy</a>
+              <a href="cancellation-refund-policy.html">Cancellation &amp; Refund Policy</a>
+              <a href="terms-conditions.html">Terms &amp; Conditions</a>
+              <a href="privacy-policy.html">Privacy Policy</a>
+              <a href="privacy-choices.html">Your Privacy Choices</a>
+            </nav>
+
+            <address class="policy-footer-group">
+              <h4>Contact Us</h4>
+              <span>RRB VISIONIQ</span>
+              <a href="https://maps.google.com/?q=721,+Palam+Vihar,+Pakhowal+Road,+Ludhiana,+Punjab+142022,+India" target="_blank" rel="noopener noreferrer">721, Palam Vihar, Pakhowal Road, Ludhiana, Punjab - 142022, India</a>
+              <a href="mailto:Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com">Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com</a>
+              <a href="tel:+917986987141, +917717433269">+91 7986987141, +91 7717433269</a>
+              <span>Monday to Saturday, 10:00 AM to 6:00 PM IST</span>
+              <a href="contact.html">Contact Us</a>
+            </address>
+          </div>
+          <p>&copy; 2026 RRB VISIONIQ. All rights reserved.</p>
+        </footer>
+      </div>
+    </section>
+    <!-- ================= FOOTER END ================= -->
+
+    <script src="contact.js"></script>
+    <script src="cart-count.js"></script>
+  </body>
+</html>
