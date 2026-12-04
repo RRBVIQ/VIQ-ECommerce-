@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VIQ COMMERCE</title>
+    <link rel="website icon" type="png" href="image/logoo.png" />
+
+    <link rel="stylesheet" href="style.css?v=20261125-footer" />
+    <link rel="stylesheet" href="about.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <img src="image/logoo.png" alt="Logo" />
+        <span class="company-name">VIQ Commerce</span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products..." />
+        <div id="searchSuggestions" class="search-suggestions"></div>
+      </div>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="category.html">Category</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="affiliate.html">Affiliate</a>
+      </nav>
+
+      <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+
+      <div class="header-right">
+        <a href="signin.html" class="account-link">👤 Account</a>
+        <div class="cart">
+          🛒 Cart
+          <span class="cart-count">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO WRAPPER -->
+    <section
+      class="hero-wrapper"
+      id="hero-section"
+      data-name="hero section about page mission story numbers"
+    >
+      <!-- BACKGROUND -->
+      <div class="bg-slider">
+        <img src="image/about us bg2.png" class="active" />
+      </div>
+
+      <!-- HERO CONTENT -->
+      <div class="hero">
+        <div class="hero-text">
+          <h1>About Our Brand</h1>
+          <p>
+            Your one-stop destination for fashion, electronics & daily
+            essentials
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MISSION ================= -->
+    <section
+      class="about-section"
+      id="mission-section"
+      data-search="mission our mission"
+    >
+      <div class="about-img">
+        <img src="image/our mission.jpg" alt="" />
+      </div>
+
+      <div class="about-content">
+        <h2>Our Mission</h2>
+        <p>
+          Our mission is to make quality products accessible to everyone at
+          affordable prices. We aim to bring together the latest fashion,
+          reliable electronics, and everyday essentials in one place, ensuring
+          convenience, trust, and satisfaction for our customers.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= STORY ================= -->
+    <section
+      class="about-section reverse"
+      id="story-section"
+      data-search="story our story why choose us"
+    >
+      <div class="about-img">
+        <img src="image/our story.jpg" alt="" />
+      </div>
+
+      <div class="about-content">
+        <h2>Our Story</h2>
+        <p>
+          We started with a simple idea — to create an online store where people
+          can find everything they need without compromising on quality or
+          price. What began as a small initiative has now grown into a trusted
+          shopping destination.
+        </p>
+
+        <p>
+          From trendy fashion to useful home essentials and modern electronics,
+          we carefully select every product to ensure it meets our quality
+          standards and customer expectations.
+        </p>
+        <br />
+        <h2>Why Choose Us?</h2>
+        <p>
+          ✔ High-quality products <br />
+          ✔ Affordable pricing <br />
+          ✔ Easy shopping experience <br />
+          ✔ Fast delivery <br />
+          ✔ Trusted by customers
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= NUMBERS ================= -->
+    <section
+      class="about-numbers"
+      id="numbers-section"
+      data-search="numbers our growth in numbers products customers delivery"
+    >
+      <h2>Our Growth in Numbers</h2>
+
+      <div class="numbers-grid">
+        <div class="number-card">
+          <img src="image/products.jpg" alt="" />
+          <h3>500+ Products</h3>
+          <button
+            class="number-btn"
+            data-description="We offer a wide range of carefully selected products across multiple categories to meet all your daily needs."
+          >
+            Learn more
+          </button>
+        </div>
+
+        <div class="number-card">
+          <img src="image/happy customers.jpg" alt="" />
+          <h3>10,000+ Happy Customers</h3>
+          <button
+            class="number-btn"
+            data-description="Thousands of customers trust us for quality products, affordable pricing, and reliable service."
+          >
+            Learn more
+          </button>
+        </div>
+
+        <div class="number-card">
+          <img src="image/fast delivery.jpg" alt="" />
+          <h3>Fast Delivery Across India</h3>
+          <button
+            class="number-btn"
+            data-description="We ensure quick and safe delivery so your orders reach you on time, every time."
+          >
+            Learn more
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER (NAYA) ================= -->
+    <section
+      class="subscribe"
+      id="subscribe-section"
+      data-search="newsletter subscribe email updates offers discounts policies privacy terms shipping refund"
+    >
+      <div class="subscribe-box">
+        <h2>Register Now So You Don&rsquo;t Miss Our Programs</h2>
+        <form class="subscribe-form" action="https://formsubmit.co/Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com" method="POST">
+          <div class="subscribe-input">
+            <input type="email" name="email" id="subscribeEmail" placeholder="Enter your Email" required />
+            <button type="submit">Subscribe Now</button>
+          </div>
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+        </form>
+        <div id="subscribePopup" class="popup">
+          <div class="popup-content">
+            <h3>Subscribed Successfully 🎉</h3>
+            <p>Thanks for subscribing!</p>
+            <button onclick="closeSubscribe()">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="category.html">Category</a>
+          <a href="blog.html">Blogs</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="affiliate.html">Affiliate</a>
+        </div>
+
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="https://www.instagram.com/radharaman_bhojnum" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>Radharaman Bhojnum</span></a>
+          <a href="https://www.instagram.com/viq.online" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>VIQ Online</span></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+
+        <footer class="footer-last">
+          <div class="footer-policy">
+            <nav class="policy-footer-group" aria-label="Policies">
+              <h4>Policies</h4>
+              <a href="shipping-delivery-policy.html">Shipping &amp; Delivery Policy</a>
+              <a href="cancellation-refund-policy.html">Cancellation &amp; Refund Policy</a>
+              <a href="terms-conditions.html">Terms &amp; Conditions</a>
+              <a href="privacy-policy.html">Privacy Policy</a>
+              <a href="privacy-choices.html">Your Privacy Choices</a>
+            </nav>
+
+            <address class="policy-footer-group">
+              <h4>Contact Us</h4>
+              <span>RRB VISIONIQ</span>
+              <a href="https://maps.google.com/?q=721,+Palam+Vihar,+Pakhowal+Road,+Ludhiana,+Punjab+142022,+India" target="_blank" rel="noopener noreferrer">721, Palam Vihar, Pakhowal Road, Ludhiana, Punjab - 142022, India</a>
+              <a href="mailto:Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com">Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com</a>
+              <a href="tel:+917986987141, +917717433269">+91 7986987141, +91 7717433269</a>
+              <span>Monday to Saturday, 10:00 AM to 6:00 PM IST</span>
+              <a href="contact.html">Contact Us</a>
+            </address>
+          </div>
+          <p>&copy; 2026 RRB VISIONIQ. All rights reserved.</p>
+        </footer>
+      </div>
+    </section>
+    <!-- ================= FOOTER END ================= -->
+
+    <script src="about.js"></script>
+    <script src="cart-count.js"></script>
+
+    <!-- NUMBER CARD POPUP -->
+    <div id="numberCardPopup" class="blog-modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeNumberCardPopup()"
+          >&times;</span
+        >
+        <img id="popupImage" src="" alt="" class="modal-img" />
+        <h3 id="popupTitle"></h3>
+        <p id="popupDescription">
+          More details about this number will appear here.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("searchInput");
+        const suggestionsBox =
+          document.getElementById("searchSuggestions") ||
+          document.createElement("div");
+        if (!suggestionsBox.id) {
+          suggestionsBox.id = "searchSuggestions";
+          searchInput.parentElement.appendChild(suggestionsBox);
+        }
+
+        if (!searchInput) return;
+
+        // ======= MERGED SUGGESTIONS (BLOG + CATEGORY + PAGES + ABOUT + HOME SECTIONS) =======
+        const suggestions = [
+          // Blog-specific
+          "Gadgets",
+          "Smartphones",
+          "Earbuds",
+          "Noise Cancelling",
+          "Snacks",
+          "Cookies",
+          "Popcorn",
+          "Jaggery Cookies",
+          "Fashion",
+          "Lifestyle",
+          "Blog",
+          "About",
+          "Contact",
+          "Home",
+          "Latest",
+          "Old Blogs",
+          "Newsletter",
+          // Category + products
+          "Sharara",
+          "Saare",
+          "Long Flared Suit",
+          "Lengha",
+          "Sharara With Dupatta",
+          "Kurta Palazzo",
+          "Suit",
+          "Home Essentials",
+          "Camphor",
+          "Dhoop",
+          "Bathroom Cleaner",
+          "Toilet Cleaner",
+          "Room Freshner",
+          "Havan Samagri",
+          "Electronics",
+          "Sony WH-100",
+          "Boat ANC",
+          "Boat Rockerz 650",
+          "Boat Rockerz 450",
+          "Sony WH-520",
+          "Salty Cookies",
+          "All in one",
+          "Mixture",
+          "Sweet Jaggery Cookies",
+          // About page sections
+          "Mission",
+          "Story",
+          "Numbers",
+          "Subscribe",
+          // Home page sections
+          "Hero",
+          "Category",
+          "Banner",
+          "Testimonial",
+          "Education",
+          "Fitness",
+          "Marketing",
+          "Influencer",
+          "Affiliate",
+          "Dashboard",
+          "Subscribe",
+        ];
+
+        // ===== SHOW SUGGESTIONS WHILE TYPING =====
+        searchInput.addEventListener("input", () => {
+          const value = searchInput.value.toLowerCase().trim();
+          suggestionsBox.innerHTML = "";
+          if (!value) return (suggestionsBox.style.display = "none");
+
+          const filtered = suggestions.filter((item) =>
+            item.toLowerCase().includes(value),
+          );
+          filtered.forEach((item) => {
+            const div = document.createElement("div");
+            div.innerText = item;
+            div.addEventListener("click", () => {
+              searchInput.value = item;
+              suggestionsBox.style.display = "none";
+              searchInput.dispatchEvent(
+                new KeyboardEvent("keydown", { key: "Enter" }),
+              );
+            });
+            suggestionsBox.appendChild(div);
+          });
+
+          suggestionsBox.style.display = filtered.length ? "block" : "none";
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest(".header-right"))
+            suggestionsBox.style.display = "none";
+        });
+
+        // ===== ENTER KEY LOGIC =====
+        searchInput.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+
+          const query = searchInput.value.toLowerCase().trim();
+
+          const routes = {
+            // BLOG SECTIONS
+            gadgets: "blog.html#blog-section",
+            smartphones: "blog.html#blog-section",
+            earbuds: "blog.html#blog-section",
+            "noise cancelling": "blog.html#blog-section",
+            snacks: "blog.html#blog-section",
+            cookies: "blog.html#blog-section",
+            popcorn: "blog.html#blog-section",
+            "jaggery cookies": "blog.html#blog-section",
+            fashion: "blog.html#blog-section",
+            lifestyle: "blog.html#blog-section",
+            latest: "blog.html#blog-section",
+            "old blogs": "blog.html#oldblogs-section",
+            newsletter: "blog.html#subscribe-section",
+
+            // CATEGORY SECTIONS
+            sharara: "category.html#fashion",
+            saare: "category.html#fashion",
+            "long flared suit": "category.html#fashion",
+            lengha: "category.html#fashion",
+            "sharara with dupatta": "category.html#fashion",
+            "kurta palazzo": "category.html#fashion",
+            suit: "category.html#fashion",
+            "home essentials": "category.html#home-essentials",
+            camphor: "category.html#home-essentials",
+            dhoop: "category.html#home-essentials",
+            "bathroom cleaner": "category.html#home-essentials",
+            "toilet cleaner": "category.html#home-essentials",
+            "room freshner": "category.html#home-essentials",
+            "havan samagri": "category.html#home-essentials",
+            electronics: "category.html#electronics",
+            "sony wh-100": "category.html#electronics",
+            "boat anc": "category.html#electronics",
+            "boat rockerz 650": "category.html#electronics",
+            "boat rockerz 450": "category.html#electronics",
+            "sony wh-520": "category.html#electronics",
+            "salty cookies": "category.html#snacks",
+            "all in one": "category.html#snacks",
+            mixture: "category.html#snacks",
+            "sweet jaggery cookies": "category.html#snacks",
+
+            // ABOUT PAGE SECTIONS
+            about: "about.html#hero-section",
+            mission: "about.html#mission-section",
+            story: "about.html#story-section",
+            numbers: "about.html#numbers-section",
+            subscribe: "about.html#subscribe-section",
+
+            // HOME PAGE SECTIONS
+            home: "index.html#hero-wrapper",
+            hero: "index.html#hero-wrapper",
+            category: "index.html#category-section",
+            banner: "index.html#banner-section",
+            testimonial: "index.html#testimonial-section",
+            education: "index.html#education-section",
+            fitness: "index.html#fitness-section",
+            marketing: "index.html#marketing-section",
+            influencer: "index.html#influencer-section",
+            affiliate: "index.html#intro-section",
+            dashboard: "index.html#dashboard-section",
+            subscribe_section: "index.html#subscribe-section",
+
+            // OTHER PAGES
+            blog: "blog.html#blog-section",
+            contact: "contact.html#hero-section",
+            category: "category.html#category-section",
+            home: "index.html#hero-wrapper",
+          };
+
+          let found = false;
+          for (let key in routes) {
+            if (query.includes(key)) {
+              const [page, section] = routes[key].split("#");
+              const currentPage = window.location.pathname.split("/").pop();
+              if (currentPage === page) {
+                const el = document.getElementById(section);
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+                else alert("Section ID missing ❌");
+              } else {
+                window.location.href = routes[key];
+              }
+              found = true;
+              break;
+            }
+          }
+
+          if (!found) alert("No result found 😢");
+        });
+      });
+    </script>
+  </body>
+</html>

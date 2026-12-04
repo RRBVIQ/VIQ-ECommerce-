@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        color: #222;
+      }
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1 {
+        margin-bottom: 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .card {
+        background: white;
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 15px;
+        color: #666;
+      }
+      .card p {
+        margin: 0;
+        font-size: 28px;
+        font-weight: bold;
+      }
+      .section {
+        background: white;
+        border-radius: 12px;
+        padding: 18px;
+        margin-top: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+        font-size: 14px;
+      }
+      th {
+        background: #fafafa;
+      }
+      .badge {
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        display: inline-block;
+      }
+      .placed {
+        background: #fff3cd;
+      }
+      .shipped {
+        background: #d1ecf1;
+      }
+      .delivered {
+        background: #d4edda;
+      }
+      @media (max-width: 768px) {
+        .container {
+          padding: 16px;
+        }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img src="image/logoo.png" alt="Logo" />
+        <span class="company-name">VIQ Commerce</span>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products..." />
+        <div id="searchSuggestions" class="search-suggestions"></div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="category.html">Category</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="affiliate.html">Affiliate</a>
+      </nav>
+      <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+      <div class="header-right">
+        <a href="signin.html" class="account-link">👤 Account</a>
+        <div class="cart">🛒 Cart <span class="cart-count">0</span></div>
+      </div>
+    </header>
+
+    <div class="container">
+      <h1>Advanced Analytics Dashboard</h1>
+
+      <!-- Top Cards -->
+      <div class="grid">
+        <div class="card">
+          <h3>Total Users</h3>
+          <p id="totalUsers">0</p>
+        </div>
+        <div class="card">
+          <h3>Free Users</h3>
+          <p id="freeUsers">0</p>
+        </div>
+        <div class="card">
+          <h3>Pro Users</h3>
+          <p id="proUsers">0</p>
+        </div>
+        <div class="card">
+          <h3>Total Orders</h3>
+          <p id="totalOrders">0</p>
+        </div>
+        <div class="card">
+          <h3>Total Revenue</h3>
+          <p id="totalRevenue">0</p>
+        </div>
+        <div class="card">
+          <h3>Delivered Orders</h3>
+          <p id="deliveredOrders">0</p>
+        </div>
+      </div>
+
+      <!-- Order Status Summary -->
+      <div class="section">
+        <h2>Order Status Summary</h2>
+        <p>Placed: <strong id="placedCount">0</strong></p>
+        <p>Shipped: <strong id="shippedCount">0</strong></p>
+        <p>Delivered: <strong id="deliveredCount">0</strong></p>
+      </div>
+
+      <!-- Recent Orders Table -->
+      <div class="section">
+        <h2>Recent Orders</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>User</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recentOrdersTable"></tbody>
+        </table>
+      </div>
+
+      <!-- Charts -->
+      <div class="section">
+        <h2>Monthly Revenue</h2>
+        <canvas id="monthlyRevenueChart" height="100"></canvas>
+      </div>
+      <div class="section">
+        <h2>New Users per Month</h2>
+        <canvas id="newUsersChart" height="100"></canvas>
+      </div>
+      <div class="section">
+        <h2>Order Trends</h2>
+        <canvas id="orderTrendChart" height="100"></canvas>
+      </div>
+    </div>
+
+    <script>
+      async function loadAnalytics() {
+        try {
+          const res = await fetch("/api/dashboard-analytics.php");
+          const data = await res.json();
+
+          // Top Cards
+          document.getElementById("totalUsers").innerText = data.totalUsers;
+          document.getElementById("freeUsers").innerText = data.freeUsers;
+          document.getElementById("proUsers").innerText = data.proUsers;
+          document.getElementById("totalOrders").innerText = data.totalOrders;
+          document.getElementById("totalRevenue").innerText = data.totalRevenue;
+          document.getElementById("deliveredOrders").innerText =
+            data.deliveredOrders;
+
+          // Order Status Summary
+          document.getElementById("placedCount").innerText = data.placedCount;
+          document.getElementById("shippedCount").innerText = data.shippedCount;
+          document.getElementById("deliveredCount").innerText =
+            data.deliveredCount;
+
+          // Recent Orders Table
+          const table = document.getElementById("recentOrdersTable");
+          table.innerHTML = "";
+          data.recentOrders.forEach((order) => {
+            table.innerHTML += `<tr>
+        <td>${order.id}</td>
+        <td>${order.userName}</td>
+        <td>${order.total}</td>
+        <td><span class="badge ${order.status}">${order.status}</span></td>
+      </tr>`;
+          });
+        } catch (e) {
+          console.error("Analytics load failed", e);
+        }
+      }
+
+      async function loadCharts() {
+        try {
+          const res = await fetch("/api/dashboard-analytics.php");
+          const data = await res.json();
+
+          // Monthly Revenue Chart
+          new Chart(document.getElementById("monthlyRevenueChart"), {
+            type: "line",
+            data: {
+              labels: data.monthlyRevenue.map((d) => d.month),
+              datasets: [
+                {
+                  label: "Revenue",
+                  data: data.monthlyRevenue.map((d) => d.revenue),
+                  backgroundColor: "rgba(59,130,246,0.2)",
+                  borderColor: "rgba(59,130,246,1)",
+                  borderWidth: 2,
+                  fill: true,
+                },
+              ],
+            },
+          });
+
+          // New Users Chart
+          new Chart(document.getElementById("newUsersChart"), {
+            type: "bar",
+            data: {
+              labels: data.newUsers.map((d) => d.month),
+              datasets: [
+                {
+                  label: "New Users",
+                  data: data.newUsers.map((d) => d.users),
+                  backgroundColor: "rgba(16,185,129,0.6)",
+                  borderColor: "rgba(5,150,105,1)",
+                  borderWidth: 1,
+                },
+              ],
+            },
+          });
+
+          // Order Trend Chart
+          new Chart(document.getElementById("orderTrendChart"), {
+            type: "line",
+            data: {
+              labels: data.orderTrend.map((d) => d.month),
+              datasets: [
+                {
+                  label: "Orders",
+                  data: data.orderTrend.map((d) => d.orders),
+                  backgroundColor: "rgba(245,158,11,0.2)",
+                  borderColor: "rgba(202,138,4,1)",
+                  borderWidth: 2,
+                  fill: true,
+                },
+              ],
+            },
+          });
+        } catch (e) {
+          console.error("Chart load failed", e);
+        }
+      }
+
+      // Load everything
+      loadAnalytics();
+      loadCharts();
+    </script>
+
+    <!-- FOOTER -->
+    <section
+      class="subscribe"
+      id="subscribe-section"
+      data-search="newsletter subscribe email updates offers discounts"
+    >
+      <div class="subscribe-box">
+        <h2>Register Now So You Don’t Miss Our Programs</h2>
+        <form
+          class="subscribe-form"
+          action="https://formsubmit.co/Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com"
+          method="POST"
+        >
+          <div class="subscribe-input">
+            <input
+              type="email"
+              name="email"
+              id="subscribeEmail"
+              placeholder="Enter your Email"
+              required
+            /><button type="submit">Subscribe Now</button>
+          </div>
+          <input type="hidden" name="_captcha" value="false" />
+        </form>
+        <div id="subscribePopup" class="popup">
+          <div class="popup-content">
+            <h3>Subscribed Successfully 🎉</h3>
+            <p>Thanks for subscribing!</p>
+            <button onclick="closeSubscribe()">OK</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="category.html">Category</a
+          ><a href="blog.html">Blogs</a><a href="about.html">About</a
+          ><a href="contact.html">Contact</a
+          ><a href="affiliate.html">Affiliate</a>
+        </div>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a
+          ><a href="#"><i class="fa-brands fa-twitter"></i></a
+          ><a
+            href="https://www.instagram.com/radharaman_bhojnum?utm_source=qr&igsh=b2x2eW9jcDFhbmQ=&igsi=b2x2eW9jcDFhbmQ="
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-instagram"></i
+            ><span>Radharaman Bhojnum on Instagram</span></a
+          ><a
+            href="https://www.instagram.com/viq.online?igsh=cDFoM3JxMThwdDZk&igsi=cDFoM3JxMThwdDZk"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-instagram"></i
+            ><span>VIQ Online on Instagram</span></a
+          ><a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <div class="footer-last">
+          <p>© 2025. All rights reserved.</p>
+          <div class="footer-policy">
+            <a href="#">Terms</a><a href="#">Privacy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

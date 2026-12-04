@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img src="image/logoo.png" alt="Logo" />
+        <span class="company-name">VIQ Commerce</span>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search products..." />
+        <div id="searchSuggestions" class="search-suggestions"></div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="category.html">Category</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="affiliate.html">Affiliate</a>
+      </nav>
+      <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+      <div class="header-right">
+        <a href="signin.html" class="account-link">👤 Account</a>
+        <div class="cart">🛒 Cart <span class="cart-count">0</span></div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-layout">
+        <aside class="sidebar">
+          <div class="brand">
+            <img src="image/logoo.png" alt="logo" />
+            <div>
+              <strong>Admin Console</strong>
+              <p>Luxury Commerce</p>
+            </div>
+          </div>
+          <ul>
+            <li class="tab-item active" data-tab="customers">Customers</li>
+            <li class="tab-item" data-tab="orders">Orders</li>
+            <li class="tab-item" data-tab="products">Products</li>
+          </ul>
+        </aside>
+
+        <div class="content-area">
+          <div class="admin-hero">
+            <div class="hero-copy">
+              <p class="eyebrow">Operations Center</p>
+              <h1>Admin Dashboard</h1>
+              <p>
+                Manage customer activity, orders, and products from one refined
+                workspace built for fast decision-making.
+              </p>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-card">
+                <span class="stat-label">Customers</span>
+                <strong id="statCustomers">0</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Orders</span>
+                <strong id="statOrders">0</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Products</span>
+                <strong id="statProducts">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <div id="section-customers" class="admin-section">
+              <div class="section-head">
+                <div>
+                  <p class="section-kicker">Customer Insights</p>
+                  <h2>Customers</h2>
+                </div>
+                <span class="pill">Live</span>
+              </div>
+              <form id="customerForm" class="admin-form">
+                <input type="hidden" id="customerEditId" value="" />
+                <div class="form-grid">
+                  <label>
+                    <span>Name</span>
+                    <input
+                      type="text"
+                      id="customerName"
+                      required
+                      placeholder="Enter name"
+                    />
+                  </label>
+                  <label>
+                    <span>Email</span>
+                    <input
+                      type="email"
+                      id="customerEmail"
+                      required
+                      placeholder="Enter email"
+                    />
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary">
+                    Add Customer
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-secondary"
+                    id="cancelCustomerEdit"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+              <div id="customers"></div>
+            </div>
+
+            <div id="section-orders" class="admin-section">
+              <div class="section-head">
+                <div>
+                  <p class="section-kicker">Order Flow</p>
+                  <h2>Orders</h2>
+                </div>
+                <span class="pill">Updated</span>
+              </div>
+              <form id="orderForm" class="admin-form">
+                <input type="hidden" id="orderEditId" value="" />
+                <div class="form-grid">
+                  <label>
+                    <span>Customer</span>
+                    <input
+                      type="text"
+                      id="orderCustomer"
+                      required
+                      placeholder="Customer name"
+                    />
+                  </label>
+                  <label>
+                    <span>Total</span>
+                    <input
+                      type="number"
+                      id="orderTotal"
+                      required
+                      step="0.01"
+                      placeholder="0.00"
+                    />
+                  </label>
+                  <label>
+                    <span>Date</span>
+                    <input type="date" id="orderDate" required />
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary">Add Order</button>
+                  <button
+                    type="button"
+                    class="btn-secondary"
+                    id="cancelOrderEdit"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+              <div id="orders"></div>
+            </div>
+
+            <div id="section-products" class="admin-section">
+              <div class="section-head">
+                <div>
+                  <p class="section-kicker">Inventory</p>
+                  <h2>Products</h2>
+                </div>
+                <span class="pill">Curated</span>
+              </div>
+              <form id="productForm" class="admin-form">
+                <input type="hidden" id="productEditId" value="" />
+                <div class="form-grid">
+                  <label>
+                    <span>Title</span>
+                    <input
+                      type="text"
+                      id="productTitle"
+                      required
+                      placeholder="Product title"
+                    />
+                  </label>
+                  <label>
+                    <span>Price</span>
+                    <input
+                      type="number"
+                      id="productPrice"
+                      required
+                      step="0.01"
+                      placeholder="0.00"
+                    />
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary">Add Product</button>
+                  <button
+                    type="button"
+                    class="btn-secondary"
+                    id="cancelProductEdit"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
+              <div id="products"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <section
+      class="subscribe"
+      id="subscribe-section"
+      data-search="newsletter subscribe email updates offers discounts"
+    >
+      <div class="subscribe-box">
+        <h2>Register Now So You Don’t Miss Our Programs</h2>
+        <form
+          class="subscribe-form"
+          action="https://formsubmit.co/Sarita.Jaitwani@rrbvisioniiq.onmicrosoft.com"
+          method="POST"
+        >
+          <div class="subscribe-input">
+            <input
+              type="email"
+              name="email"
+              id="subscribeEmail"
+              placeholder="Enter your Email"
+              required
+            />
+            <button type="submit">Subscribe Now</button>
+          </div>
+          <input type="hidden" name="_captcha" value="false" />
+        </form>
+        <div id="subscribePopup" class="popup">
+          <div class="popup-content">
+            <h3>Subscribed Successfully 🎉</h3>
+            <p>Thanks for subscribing!</p>
+            <button onclick="closeSubscribe()">OK</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="index.html">Home</a><a href="category.html">Category</a
+          ><a href="blog.html">Blogs</a><a href="about.html">About</a
+          ><a href="contact.html">Contact</a
+          ><a href="affiliate.html">Affiliate</a>
+        </div>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a
+          ><a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a
+            href="https://www.instagram.com/radharaman_bhojnum?utm_source=qr&igsh=b2x2eW9jcDFhbmQ=&igsi=b2x2eW9jcDFhbmQ="
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-instagram"></i
+            ><span>Radharaman Bhojnum on Instagram</span></a
+          >
+          <a
+            href="https://www.instagram.com/viq.online?igsh=cDFoM3JxMThwdDZk&igsi=cDFoM3JxMThwdDZk"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i class="fa-brands fa-instagram"></i
+            ><span>VIQ Online on Instagram</span></a
+          ><a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <div class="footer-last">
+          <p>© 2025. All rights reserved.</p>
+          <div class="footer-policy">
+            <a href="#">Terms</a><a href="#">Privacy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
